@@ -11,7 +11,7 @@ ZIP = ROOT / "MK3075-Studio.zip"
 def main():
     subprocess.run([sys.executable, "-B", "source/build.py"], cwd=ROOT, check=True)
     files = [ROOT / name for name in (
-        "README.md", "MK3075.pyz", "Start MK3075.cmd", "Pet-Gallery.gif",
+        "README.md", "LICENSE", "MK3075.pyz", "Start MK3075.cmd", "Pet-Gallery.gif",
         ".gitignore", ".gitattributes",
     )]
     for folder, pattern in (("source", "*"), ("source/tests", "test_*.py"),

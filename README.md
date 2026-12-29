@@ -119,7 +119,9 @@ python3 -B tools/package.py
 - `tools/screenshots.py` recreates `docs/screenshots/`. Install Playwright with `python3 -m pip install playwright` and `python3 -m playwright install chromium`. With Edge installed, run `python tools/screenshots.py msedge`.
 - `tools/gallery.py` recreates `Pet-Gallery.gif` and requires Pillow.
 
-MK3075 Studio is an unofficial project and is not affiliated with Monka.
+### License
+
+Released under the [MIT License](LICENSE). MK3075 Studio is an unofficial project and is not affiliated with Monka.
 
 ---
 
@@ -238,4 +240,6 @@ python3 -B tools/package.py
 - `tools/screenshots.py` chụp lại `docs/screenshots/`. Cài Playwright bằng `python3 -m pip install playwright` và `python3 -m playwright install chromium`. Trên máy có Edge, chạy `python tools/screenshots.py msedge`.
 - `tools/gallery.py` tạo lại `Pet-Gallery.gif` và cần Pillow.
 
-MK3075 Studio là dự án không chính thức, không liên kết với Monka.
+### Giấy phép
+
+Phát hành theo [giấy phép MIT](LICENSE). MK3075 Studio là dự án không chính thức, không liên kết với Monka.
