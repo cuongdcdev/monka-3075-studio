@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="session" content="@TOKEN@">
+<title>MK3075 · Keyboard studio</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css">
+<script src="/lighting.js" defer></script>
+<script src="/settings.js" defer></script>
+<script src="/editor.js" defer></script>
+</head>
+<body>
+<header><div class="wrap flex">
+<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#adf3ce"/><path d="M9 28V12l11 11 11-11v16" fill="none" stroke="#101b20" stroke-width="4" stroke-linejoin="round"/></svg>
+<div class="brand">MK3075 <span>Pro v2</span></div>
+<div class="grow"></div>
+<button id="refresh" title="Check USB connection"><i></i><span id="state">Checking USB</span> ↻</button>
+</div></header>
+<main class="wrap">
+<nav class="flex">
+<button data-page="display" class="active"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8"/></svg>Screen</button>
+<button data-page="effect"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Lighting</button>
+<button data-page="base"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></svg>Keymap</button>
+<button data-page="settings"><svg viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Settings</button>
+</nav>
+<div class="flex title"><div><h1 id="heading">Screen editor</h1><p id="sub">Fit an image or animation to the keyboard display.</p></div>
+<div class="grow"></div><div id="transfer"><strong id="estimate"></strong><div id="transferSize"></div></div><button class="primary" id="apply" disabled>Upload to screen</button></div>
+<div class="grid">
+<section class="stage">
+<div class="flex bar"><strong id="caption">Live preview</strong><span class="grow"></span><span id="spec">160 × 96 &nbsp; / &nbsp; RGB565</span>
+<div class="flex" hidden id="motion"><button id="motionPlay">Pause</button><button id="freeze" title="Copy this preview frame to a static per-key design">Freeze frame</button></div></div>
+<div id="preview">
+<div id="pack" aria-label="Choose a companion"></div>
+<div class="well" id="drop"><canvas width="160" height="96" id="screen"></canvas></div>
+<div class="flex strip"><button id="play" disabled>Play</button><input aria-label="Preview frame" type="range" id="seek" min="0" max="0" value="0" disabled><span id="frame">1 / 1</span><button id="save">Save PNG</button><button id="home" title="Save locally for optional notification restores">Save return screen</button></div>
+</div>
+<div id="keyboard" hidden><div class="well"><div id="board"></div></div>
+<div id="looks" hidden>
+<div class="lookRow"><strong>Animated</strong><div id="animatedLooks"></div></div>
+<div class="lookRow"><strong>Per-key</strong><div id="staticLooks"></div></div>
+</div>
+<div class="flex strip"><span id="instruction"></span><span class="grow"></span><button id="export">Export profile</button><button id="load">Import</button><input hidden type="file" id="profile" accept=".json"></div></div>
+</section>
+<section class="options">
+<div id="display">
+<h2>Artwork</h2>
+<select id="art" aria-label="Artwork preset"><optgroup id="petList" label="Companions"></optgroup><option value="night">Nightfall</option><option value="orbit">Orbit · animated</option><option value="sun">Sunrise · animated</option><option value="badge">Name badge</option></select>
+<div id="petOptions">
+<select id="mood" aria-label="Companion animation"><option value="idle">Ready · Heart</option><option value="working">Working · Typing</option><option value="ask">Needs input · Question</option><option value="done">Done · Celebration</option><option value="break">Stretch · Tea break</option><option value="sleep">Asleep · Zzz</option><option value="error">Error · Alert</option></select>
+<label>Source or time<input id="petTitle" placeholder="CODEX  14:30" maxlength="16"></label>
+<label>Status message<input id="petMessage" placeholder="Use the default status" maxlength="25"></label>
+<div class="flex" id="petActions"><button id="stamp">Add time</button><button id="eventJson">Copy event JSON</button></div>
+</div>
+<input hidden type="file" id="file" accept="image/png,image/jpeg,image/gif,image/webp">
+<button id="browse" class="wide">＋ &nbsp; Choose image or GIF</button>
+<p id="source"></p>
+<details id="imageOptions"><summary>Scale, timing &amp; text overlay</summary>
+<div class="row"><label>Scale<select id="fit"><option value="cover">Fill</option><option value="contain">Fit</option><option value="stretch">Stretch</option></select></label>
+<label>Rotation<select id="rotate"><option>0°</option><option>90°</option><option>180°</option><option>270°</option></select></label></div>
+<div id="animation" hidden><label>Frame delay<select id="timing"><option value="0">Original (30–500 ms)</option><option>30</option><option>50</option><option>100</option><option>200</option><option>500</option></select></label></div>
+<hr><h2>Text overlay</h2>
+<div class="flex"><input id="text" maxlength="40" placeholder="Type a short message" aria-label="Overlay text"><input type="color" value="#ffffff" id="ink" aria-label="Text color"></div>
+<div class="row"><label>Position<select id="align"><option>Center</option><option>Top</option><option>Bottom</option></select></label><label>Size<input type="number" id="size" min="6" max="80" value="22"></label></div>
+</details><hr><button class="wide" id="clock" disabled>Sync local time to slot 1</button>
+</div>
+<div id="effect" hidden>
+<h2>Backlight</h2>
+<div class="flex" id="effectPicker"><select id="mode" aria-label="Lighting effect"></select><button id="shuffle" title="Try a random lighting preset" aria-label="Try a random lighting preset">Shuffle</button></div>
+<div id="swatch">
+<label for="color" id="colorTitle">Color</label>
+<div class="flex" id="colorPicker"><input type="color" value="#65e8bd" id="color"><input id="hex" aria-label="Hex color" maxlength="7" value="#65E8BD" spellcheck="false"></div>
+<div id="palette" aria-label="Color presets"></div>
+</div>
+<div id="tuning">
+<label class="flex" id="randomLabel"><input type="checkbox" id="random">Random colors</label>
+<label>Brightness <output id="brightVal">5</output><input type="range" min="1" max="5" id="bright" value="5"></label>
+<label>Speed <output id="speedVal">3</output><input type="range" min="1" max="5" id="speed" value="3"></label>
+<label id="dir" hidden>Direction<select id="direction"></select></label>
+</div>
+<div id="paint" hidden><button id="fill">Fill all</button> <button id="clear">Clear</button> <button id="undoPaint">Undo</button><p>Choose a color and drag across the keys to paint.</p></div>
+<hr><button id="sample" class="wide" disabled>Capture current LED colors</button>
+</div>
+<div id="base" hidden>
+<h2>Assignments</h2>
+<select id="quick" aria-label="Keymap presets"><option value="">Add a shortcut preset…</option><option value="esc">Caps → Esc</option><option value="kde">KDE · Caps → Terminal</option><option value="win">Windows · Caps → Snipping Tool</option><option value="mac">macOS · Swap left Alt and Meta</option><option value="media">Media · F7 / F8 / F9</option></select>
+<label>Layer<select id="layer"><option value="base">Base</option><option value="fn">Fn</option></select></label>
+<label id="control"><span id="physical">Caps</span> maps to<select id="target"></select></label>
+<div id="mods" class="flex"></div>
+<button id="reset">Clear this layer</button>
+<hr><p id="edits"></p><p>Applying replaces the entire selected layer. Unassigned keys use their defaults. Existing assignments cannot be read back.</p>
+</div>
+</section></div>
+<div id="settings" hidden>
+<section>
+<h2>Fn lock · Keyboard profile 1</h2>
+<p>Choose how Fn activates the secondary layer. Select Hold Fn for normal F1–F12 when Fn is released.</p>
+<div class="fnChoices">
+<label><input type="radio" name="fn" value="0" checked> Hold Fn <small>Use the second layer while holding Fn.</small></label>
+<label><input type="radio" name="fn" id="toggleFn" value="1"> Toggle Fn <small>Tap Fn once to lock the layer, again to unlock.</small></label>
+</div>
+<h3>Included in the same write</h3>
+<p>Check these values before applying. The keyboard does not report the current settings.</p>
+<div class="row">
+<label>Backlight sleep<select id="sleepLight"><option>Never</option><option>1 minute</option><option>5 minutes</option><option>30 minutes</option></select></label>
+<label>Key response<select id="responseTime"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+</div>
+<label><input id="game" type="checkbox"> Game mode</label>
+<div id="gameKeys" hidden><p>Disable these shortcuts</p>
+<label><input id="noTab" type="checkbox"> Alt+Tab</label>
+<label><input id="noF4" type="checkbox"> Alt+F4</label>
+<label><input id="noWin" type="checkbox"> Meta / Win</label></div>
+</section>
+<div>
+<section><h2>Function row · Operating system</h2>
+<p id="osInfo"></p>
+<div id="linuxKeys" hidden>
+<label>Linux function key priority<select id="fnMode">
+<option value="2">F1–F12 first</option><option value="1">Media keys first</option>
+<option value="3">Automatic</option><option value="0">Disable Fn translation</option>
+</select></label>
+<p>Applies to all hid_apple keyboards until the driver reloads or you restart. KDE will ask for administrator authentication.</p>
+<button class="wide" id="osApply">Apply Linux priority</button>
+</div>
+</section>
+<section><h2>Test the function row</h2>
+<p>Click the test area, then press F1 with and without Fn. Some system shortcuts may never reach the browser.</p>
+<button id="testFn" class="wide">Click here to test F1–F12</button>
+</section>
+</div>
+</div>
+<footer class="status flex"><span id="hint"></span><span class="grow"></span><button data-doc="README.md">Docs</button><button data-doc="AUTOMATION.md">Agent guide</button><span>Wired USB &nbsp;·&nbsp; Experimental</span></footer>
+<dialog id="docs"><div class="flex bar"><button data-doc="README.md">Docs</button><button data-doc="AUTOMATION.md">Agent guide</button><span class="grow"></span><button id="closeDocs">Close</button></div><article id="manual"></article></dialog>
+<progress hidden id="progress"></progress><div id="message" role="status"></div>
+</main></body></html>

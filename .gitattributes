@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.pyz binary
+*.png binary
+*.gif binary
+*.zip binary
