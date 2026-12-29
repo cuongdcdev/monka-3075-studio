@@ -12,6 +12,11 @@
 :root:has(#pack [data-pet=panda][aria-pressed=true]),#pack [data-pet=panda]{--team:#ff7466}
 :root:has(#pack [data-pet=partydog][aria-pressed=true]),#pack [data-pet=partydog]{--team:#2fe08c}
 :root:has(#pack [data-pet=captain][aria-pressed=true]),#pack [data-pet=captain]{--team:#ff62a8}
+:root:has(#pack [data-pet=night][aria-pressed=true]),#pack [data-pet=night]{--team:#8e9bff}
+:root:has(#pack [data-pet=orbit][aria-pressed=true]),#pack [data-pet=orbit]{--team:#69f9df}
+:root:has(#pack [data-pet=sun][aria-pressed=true]),#pack [data-pet=sun]{--team:#ffc7a1}
+:root:has(#pack [data-pet=badge][aria-pressed=true]),#pack [data-pet=badge]{--team:#d7e86b}
+:root:has(#pack [data-pet=file][aria-pressed=true]),#pack [data-pet=file]{--team:#df95f5}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#55555e transparent}
 [hidden]{display:none!important}
 body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--page);color:var(--ink);font:400 14px/1.45 Saira,system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -112,15 +117,22 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .deck .ki{--x:334}.deck .ko{--x:373}.deck .kp{--x:412}.deck .kbl{--x:451}.deck .kbr{--x:490}.deck .kbsl{--x:530;--w:51}.deck .kdel{--x:608}
 
 /* Roster */
-#pack{flex:none;display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border-top:1px solid var(--line)}
-#pack button{flex:1 0 0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:3px;padding:8px 0 3px;border:0;border-radius:0;background:var(--slab);color:var(--ink);font-stretch:75%;font-weight:800;font-size:17px}
+#pack{--n:3.5;flex:none;display:flex;gap:1px;overflow:auto hidden;overscroll-behavior-x:contain;background:var(--line);border-top:1px solid var(--line);scrollbar-color:#6a6a74 var(--slab)}
+#pack button{flex:1 0 calc(100cqw / var(--n));min-width:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:3px;padding:8px 0 3px;border:0;border-radius:0;background:var(--slab);color:var(--ink);font-stretch:75%;font-weight:800;font-size:17px;white-space:nowrap}
 #pack button:enabled:hover{background:var(--control)}
 #pack button[aria-pressed=true],#pack button[aria-pressed=true]:enabled:hover{position:relative;background:var(--team);color:var(--dark);transition:background-color .25s}
 #pack button[aria-pressed=true]:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px var(--team)}
 #pack button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 #pack button[aria-pressed=true]:focus-visible{outline-color:var(--dark)}
-#pack canvas{image-rendering:pixelated;width:100%;max-width:88px;height:72px;object-fit:cover}
-#pack:not(:has(>:nth-child(9))) canvas{max-width:110px;height:90px}
+#pack canvas{image-rendering:pixelated;width:110px;max-width:100%;height:90px;object-fit:cover}
+/* Whole tiles plus a half, so an overflowing strip shows there is more */
+@container (min-width:520px){#pack{--n:4.5}}
+@container (min-width:640px){#pack{--n:5.5}}
+@container (min-width:770px){#pack{--n:6.5}}
+@container (min-width:920px){#pack{--n:7.5}}
+@container (min-width:1180px){#pack{--n:8.5}}
+@container (min-width:1320px){#pack{--n:9.5}}
+@container (min-width:1500px){#pack{--n:10.5}}
 
 /* Keyboard views */
 .well{flex:1}
@@ -241,10 +253,8 @@ footer.status button,#manual a{min-height:0;padding:0;color:var(--ink);backgroun
 
 @media(min-width:1600px) and (min-height:1000px){
   #drop{--lcd:640px}
-  #pack canvas,#pack:not(:has(>:nth-child(9))) canvas{max-width:132px;height:108px}
+  #pack canvas{width:132px;height:108px}
 }
-@container (max-width:760px){#pack:has(>:nth-child(9)) button{flex:1 0 calc(100% / 6 - 1px)}}
-@container (max-width:520px){#pack button,#pack:has(>:nth-child(9)) button{flex:1 0 calc(25% - 1px)}}
 @media(max-width:1250px){
   .title{max-width:min(380px,55%);min-width:0}
   .title h1{font-size:34px}
@@ -262,7 +272,7 @@ footer.status button,#manual a{min-height:0;padding:0;color:var(--ink);backgroun
 @media(max-height:800px) and (min-width:900px){
   .stage>.bar{min-height:80px}
   #pack button{padding-block:5px 2px}
-  #pack canvas,#pack:not(:has(>:nth-child(9))) canvas{max-width:88px;height:72px}
+  #pack canvas{width:88px;height:72px}
   #pack button{padding-top:5px}
   .strip{min-height:50px;padding-block:6px}
 }
@@ -291,7 +301,7 @@ footer.status button,#manual a{min-height:0;padding:0;color:var(--ink);backgroun
 @media(max-width:620px){
   #drop{--lcd:320px;min-height:calc(var(--h) + 100px)}
   .rig{left:max(5px,calc(100% - var(--lcd) - 24 * var(--u)))}
-  #pack canvas,#pack:not(:has(>:nth-child(9))) canvas{max-width:88px;height:72px}
+  #pack canvas{width:88px;height:72px}
   .lookRow>div{grid-template-columns:repeat(3,minmax(0,1fr))}
   .fnChoices{grid-template-columns:1fr}
   .brand{font-size:20px}

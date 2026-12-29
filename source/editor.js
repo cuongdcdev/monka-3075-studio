@@ -99,6 +99,45 @@ function petCanvas(data,i){
   gc.putImageData(pic,0,0);
   return img;
 }
+// Bottom strip: one tile per #art option. Pet tiles come from setupPets.
+function artTile(value,name,icon){
+  const b=document.createElement("button");
+  b.title=name;b.dataset.pet=value;b.append(icon,name.replace(" · animated",""));$("pack").append(b);
+  b.onclick=()=>{$("art").value=value;preset()};
+}
+function sceneThumb(style){
+  const icon=surface(88,72),c=icon.getContext("2d");
+  if(style==="badge"){
+    c.drawImage(scene(style,0),0,0,88,72);
+    c.font="bold 22px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillStyle="#fff";
+    c.fillText("HELLO",44,34);
+  }else c.drawImage(scene(style,style==="orbit"?8:0),57,4,88,72,0,0,88,72);
+  return icon;
+}
+function importedTile(){
+  let icon=$("pack").querySelector('[data-pet="file"] canvas');
+  if(!icon){icon=surface(88,72);artTile("file",$("art").querySelector('[value="file"]').text,icon)}
+  const c=icon.getContext("2d"),img=imported.frames[0].img,s=Math.max(88/img.width,72/img.height);
+  c.fillStyle="#000";c.fillRect(0,0,88,72);
+  c.drawImage(img,44-img.width*s/2,36-img.height*s/2,img.width*s,img.height*s);
+}
+// Scrolls the strip only, never the page.
+function reveal(tile){
+  const pack=$("pack"),a=tile.getBoundingClientRect(),r=pack.getBoundingClientRect();
+  const left=Math.min(0,a.left-r.left-24)+Math.max(0,a.right-r.right+24);
+  if(r.width&&left)pack.scrollBy({left,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+function setupStrip(){
+  for(const o of $("art").options)if(!Object.hasOwn(companions,o.value))artTile(o.value,o.text,sceneThumb(o.value));
+  $("pack").addEventListener("focusin",e=>{if(e.target.matches(":focus-visible"))reveal(e.target)});
+  $("pack").addEventListener("wheel",e=>{
+    if(e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+    const pack=$("pack"),old=pack.scrollLeft,end=pack.scrollWidth-pack.clientWidth;
+    if(e.deltaY<0?old<=0:old>=end-1)return;
+    e.preventDefault();
+    pack.scrollLeft=old+e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?pack.clientWidth:1);
+  },{passive:false});
+}
 function setupPets(){
   for(const [animal,name] of Object.entries(companions)){
     $("petList").append(new Option(name,animal));
@@ -110,6 +149,7 @@ function setupPets(){
       icon.getContext("2d").drawImage(img,30,6,88,72,0,0,88,72);
     }).catch(()=>icon.hidden=true);
   }
+  setupStrip();
   $("art").value="dog";
   for(const id of ["petTitle","petMessage"])$(id).oninput=()=>{
     previewId++;clearTimeout(captionTimer);setReady(false);
@@ -149,7 +189,10 @@ function displayOptions(style){
   const isPet=Object.hasOwn(companions,style);
   $("petOptions").hidden=!isPet;
   if(!isPet)$("imageOptions").open=true;
-  for(const b of $("pack").children)b.setAttribute("aria-pressed",b.dataset.pet===style);
+  for(const b of $("pack").children){
+    b.setAttribute("aria-pressed",b.dataset.pet===style);
+    if(b.dataset.pet===style)reveal(b);
+  }
 }
 const blocksFor=n=>Math.ceil((256+30720*n)/4096);
 let secondsPerBlock=.132;
@@ -258,7 +301,7 @@ async function importArt(file){
     if(!next.length)throw Error("No frames found.");
     if(!$("art").querySelector('[value="file"]'))option($("art"),"Imported image","file");
     imported={name:file.name,frames:next};
-    $("art").value="file";displayOptions("file");$("text").value="";frames=next;showFrames(file.name);message(info);
+    importedTile();$("art").value="file";displayOptions("file");$("text").value="";frames=next;showFrames(file.name);message(info);
   }catch(e){
     if(previousReady){setReady(true);estimate();play()}
     else preset();
