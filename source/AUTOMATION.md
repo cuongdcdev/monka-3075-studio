@@ -16,6 +16,10 @@ Each changed pet screen uses a four-frame animation on **screen slot 1**. The ke
 | Yuki | fox |
 | Boba | hamster |
 | Ember | dragon |
+| Miso | shihtzu |
+| Hehe | panda |
+| Chips | partydog |
+| Scarlet | captain |
 
 Use a name or species with --pet. Available states are idle, working, ask, done, break, sleep and error. The aliases ready, happy, rest and failed map to idle, done, break and error respectively.
 
