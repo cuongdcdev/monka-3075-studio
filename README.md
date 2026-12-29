@@ -8,7 +8,7 @@
 
 MK3075 Studio customizes the **Monka 3075 Pro V2** mechanical keyboard (also sold as Monka 3075 V2 Pro, or MK3075 Pro v2) over its USB cable. Upload images and GIFs to the built-in screen, design per-key RGB lighting, remap keys and show pixel pet notifications from Claude Code, Codex or your own scripts.
 
-- **No vendor software needed.** One 56 KB Python file opens an editor in your browser.
+- **No vendor software needed.** One 110 KB Python file opens an editor in your browser.
 - **Local only.** Images are processed on your computer and the server listens on `127.0.0.1`.
 - **Preview first.** Every editor works without a keyboard connected. Nothing is written until you press Upload or Apply.
 
@@ -121,7 +121,7 @@ python3 -B tools/package.py
 
 ### License
 
-Released under the [MIT License](LICENSE). MK3075 Studio is an unofficial project and is not affiliated with Monka.
+Released under the [MIT License](LICENSE). MK3075 Studio is an unofficial project and is not affiliated with Monka. The interface uses the [Saira](https://github.com/Omnibus-Type/Saira) font under the [SIL Open Font License](source/OFL.txt).
 
 ---
 
@@ -129,7 +129,7 @@ Released under the [MIT License](LICENSE). MK3075 Studio is an unofficial projec
 
 MK3075 Studio là phần mềm tùy chỉnh bàn phím cơ **Monka 3075 Pro V2** (còn gọi là Monka 3075 V2 Pro hoặc MK3075 Pro v2) qua cáp USB. Bạn có thể đưa ảnh và GIF lên màn hình bàn phím, chỉnh đèn RGB từng phím, đổi phím tắt và hiện thông báo pet pixel từ Claude Code, Codex hoặc script riêng.
 
-- **Không cần phần mềm của hãng.** Một tệp Python 56 KB mở trình chỉnh sửa ngay trong trình duyệt.
+- **Không cần phần mềm của hãng.** Một tệp Python 110 KB mở trình chỉnh sửa ngay trong trình duyệt.
 - **Chạy trên máy của bạn.** Ảnh được xử lý tại chỗ, máy chủ chỉ mở ở `127.0.0.1`.
 - **Xem trước rồi mới ghi.** Dùng thử được khi chưa cắm bàn phím. Studio chỉ ghi khi bạn bấm Upload hoặc Apply.
 
@@ -242,4 +242,4 @@ python3 -B tools/package.py
 
 ### Giấy phép
 
-Phát hành theo [giấy phép MIT](LICENSE). MK3075 Studio là dự án không chính thức, không liên kết với Monka.
+Phát hành theo [giấy phép MIT](LICENSE). MK3075 Studio là dự án không chính thức, không liên kết với Monka. Giao diện dùng phông [Saira](https://github.com/Omnibus-Type/Saira) theo giấy phép [SIL Open Font License](source/OFL.txt).

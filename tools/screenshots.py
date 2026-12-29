@@ -20,9 +20,13 @@ def capture(page, url):
 
     def save(name):
         page.mouse.move(0, 0)
-        page.screenshot(path=OUT / f"{name}.png", full_page=True)
+        page.screenshot(path=OUT / f"{name}.png", full_page=True, animations="disabled")
 
     page.route("**/*", preview_only)
+    # Documentation images show the connected state.
+    page.route("**/status", lambda route: route.fulfill(json={
+        "ready": True, "text": "USB ready",
+        "hint": "SONiX Gaming Keyboard · Settings 03 · Display 02"}))
     page.goto(url)
     expect(page.locator("#state")).not_to_have_text("Checking USB")
     page.locator("#mood").select_option("done")

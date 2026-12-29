@@ -10,31 +10,29 @@
 <script src="/editor.js" defer></script>
 </head>
 <body>
-<header><div class="wrap flex">
-<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#adf3ce"/><path d="M9 28V12l11 11 11-11v16" fill="none" stroke="#101b20" stroke-width="4" stroke-linejoin="round"/></svg>
+<header>
 <div class="brand">MK3075 <span>Pro v2</span></div>
-<div class="grow"></div>
-<button id="refresh" title="Check USB connection"><i></i><span id="state">Checking USB</span> ↻</button>
-</div></header>
-<main class="wrap">
-<nav class="flex">
-<button data-page="display" class="active"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8"/></svg>Screen</button>
-<button data-page="effect"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Lighting</button>
-<button data-page="base"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></svg>Keymap</button>
-<button data-page="settings"><svg viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Settings</button>
+<nav>
+<button data-page="display" class="active">Screen</button>
+<button data-page="effect">Lighting</button>
+<button data-page="base">Keymap</button>
+<button data-page="settings">Settings</button>
 </nav>
-<div class="flex title"><div><h1 id="heading">Screen editor</h1><p id="sub">Fit an image or animation to the keyboard display.</p></div>
-<div class="grow"></div><div id="transfer"><strong id="estimate"></strong><div id="transferSize"></div></div><button class="primary" id="apply" disabled>Upload to screen</button></div>
+<button id="refresh" title="Check USB connection"><i></i><span id="state">Checking USB</span> ↻</button>
+</header>
+<main>
+<div class="work">
+<div class="title"><h1 id="heading">Screen editor</h1><p id="sub">Fit an image or animation to the keyboard display.</p></div>
 <div class="grid">
 <section class="stage">
 <div class="flex bar"><strong id="caption">Live preview</strong><span class="grow"></span><span id="spec">160 × 96 &nbsp; / &nbsp; RGB565</span>
 <div class="flex" hidden id="motion"><button id="motionPlay">Pause</button><button id="freeze" title="Copy this preview frame to a static per-key design">Freeze frame</button></div></div>
 <div id="preview">
+<div class="well" id="drop"><div class="rig"><div class="deck" aria-hidden="true"><i class="case-top"></i><span class="kf9">F9</span><span class="kf10">F10</span><span class="kf11">F11</span><span class="kf12">F12</span><span class="k8">8</span><span class="k9">9</span><span class="k0">0</span><span class="kmin">-</span><span class="keq">=</span><span class="kbs">Backspace</span><span class="kins">Ins</span><span class="ki">I</span><span class="ko">O</span><span class="kp">P</span><span class="kbl">[</span><span class="kbr">]</span><span class="kbsl">\</span><span class="kdel">Del</span></div><canvas width="160" height="96" id="screen"></canvas></div></div>
 <div id="pack" aria-label="Choose a companion"></div>
-<div class="well" id="drop"><canvas width="160" height="96" id="screen"></canvas></div>
 <div class="flex strip"><button id="play" disabled>Play</button><input aria-label="Preview frame" type="range" id="seek" min="0" max="0" value="0" disabled><span id="frame">1 / 1</span><button id="save">Save PNG</button><button id="home" title="Save locally for optional notification restores">Save return screen</button></div>
 </div>
-<div id="keyboard" hidden><div class="well"><div id="board"></div></div>
+<div id="keyboard" hidden><div class="well"><div class="case"><div id="board"></div><span class="lcd" aria-hidden="true"></span></div></div>
 <div id="looks" hidden>
 <div class="lookRow"><strong>Animated</strong><div id="animatedLooks"></div></div>
 <div class="lookRow"><strong>Per-key</strong><div id="staticLooks"></div></div>
@@ -128,7 +126,13 @@
 </section>
 </div>
 </div>
-<footer class="status flex"><span id="hint"></span><span class="grow"></span><button data-doc="README.md">Docs</button><button data-doc="AUTOMATION.md">Agent guide</button><span>Wired USB &nbsp;·&nbsp; Experimental</span></footer>
+</div>
+<div class="dock">
+<progress hidden id="progress"></progress>
+<div class="report"><div id="message" role="status"></div>
+<footer class="status flex"><span id="hint"></span><button data-doc="README.md">Docs</button><button data-doc="AUTOMATION.md">Agent guide</button><span>Wired USB &nbsp;·&nbsp; Experimental</span></footer></div>
+<div id="transfer"><strong id="estimate"></strong><div id="transferSize"></div></div>
+<button class="primary" id="apply" disabled>Upload to screen</button>
+</div>
 <dialog id="docs"><div class="flex bar"><button data-doc="README.md">Docs</button><button data-doc="AUTOMATION.md">Agent guide</button><span class="grow"></span><button id="closeDocs">Close</button></div><article id="manual"></article></dialog>
-<progress hidden id="progress"></progress><div id="message" role="status"></div>
 </main></body></html>

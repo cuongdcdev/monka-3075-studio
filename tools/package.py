@@ -17,8 +17,8 @@ def main():
     for folder, pattern in (("source", "*"), ("source/tests", "test_*.py"),
                             ("tools", "*.py"), ("docs/screenshots", "*.png")):
         files.extend(sorted(p for p in (ROOT / folder).glob(pattern)
-                            if p.is_file() and p.suffix in
-                            {".py", ".html", ".css", ".js", ".json", ".md", ".png"}))
+                            if p.is_file() and (p.name == "OFL.txt" or p.suffix in
+                            {".py", ".html", ".css", ".js", ".json", ".md", ".png", ".woff2"})))
     with ZipFile(ZIP, "w", compression=ZIP_DEFLATED) as archive:
         for path in files:
             archive.write(path, "MK3075-Studio/" + path.relative_to(ROOT).as_posix())

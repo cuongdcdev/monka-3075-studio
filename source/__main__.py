@@ -32,7 +32,8 @@ ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
           "/settings.js": ("settings.js", "text/javascript"),
           "/README.md": ("README.md", "text/plain; charset=utf-8"),
           "/AUTOMATION.md": ("AUTOMATION.md", "text/plain; charset=utf-8"),
-          "/layout.json": ("layout.json", "application/json")}
+          "/layout.json": ("layout.json", "application/json"),
+          "/saira.woff2": ("saira.woff2", "font/woff2")}
 
 
 def progress(i, n):
