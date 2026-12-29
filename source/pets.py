@@ -7,13 +7,18 @@ import unicodedata
 import friends_classic
 import friends_a
 import friends_b
+import friends_c
+import friends_d
+import friends_e
 
 STATES = ("idle", "working", "ask", "done", "break", "sleep", "error")
-DRAW = {animal: group.draw for group in (friends_classic, friends_a, friends_b)
+DRAW = {animal: group.draw for group in (friends_classic, friends_a, friends_b,
+                                        friends_c, friends_d, friends_e)
         for animal in group.ANIMALS}
 ANIMALS = tuple(DRAW)
 NAMES = {"mochi":"dog", "pip":"cat", "byte":"penguin", "bean":"frog",
-         "boo":"ghost", "yuki":"fox", "boba":"hamster", "ember":"dragon"}
+         "boo":"ghost", "yuki":"fox", "boba":"hamster", "ember":"dragon",
+         "miso":"shihtzu", "hehe":"panda", "chips":"partydog", "scarlet":"captain"}
 PALETTE = {
     "k":"211b36", "b":"794247", "f":"f39a49", "h":"ffca68",
     "s":"c3633b", "w":"fff3d5", "c":"ffccae", "p":"ff8493",

@@ -12,7 +12,7 @@ MK3075 Studio customizes the **Monka 3075 Pro V2** mechanical keyboard (also sol
 - **Local only.** Images are processed on your computer and the server listens on `127.0.0.1`.
 - **Preview first.** Every editor works without a keyboard connected. Nothing is written until you press Upload or Apply.
 
-[Full guide](source/README.md) · [Claude Code and Codex integration](source/AUTOMATION.md) · [All 56 pet animations](Pet-Gallery.gif)
+[Full guide](source/README.md) · [Claude Code and Codex integration](source/AUTOMATION.md) · [All 84 pet animations](Pet-Gallery.gif)
 
 ### Compatibility
 
@@ -92,9 +92,9 @@ Open **Settings → Function row**. If the keyboard uses the `hid_apple` driver,
 
 ### Pixel pets for Claude Code, Codex and scripts
 
-Mochi, Pip, Byte, Bean, Boo, Yuki, Boba and Ember each have seven states: ready, working, needs input, done, stretch, asleep and error. Choose one in **Screen**, enter a source and message, then use **Copy event JSON** to reuse it in a script.
+Mochi, Pip, Byte, Bean, Boo, Yuki, Boba, Ember, Miso, Hehe, Chips and Scarlet each have seven states: ready, working, needs input, done, stretch, asleep and error. Choose one in **Screen**, enter a source and message, then use **Copy event JSON** to reuse it in a script.
 
-![Gallery of 8 animated pixel art pets with 7 states each for the keyboard display](Pet-Gallery.gif)
+![Gallery of 12 animated pixel art pets with 7 states each for the keyboard display](Pet-Gallery.gif)
 
 Preview a notification without touching USB. On Windows, use `python` instead of `python3`.
 
@@ -133,7 +133,7 @@ MK3075 Studio là phần mềm tùy chỉnh bàn phím cơ **Monka 3075 Pro V2**
 - **Chạy trên máy của bạn.** Ảnh được xử lý tại chỗ, máy chủ chỉ mở ở `127.0.0.1`.
 - **Xem trước rồi mới ghi.** Dùng thử được khi chưa cắm bàn phím. Studio chỉ ghi khi bạn bấm Upload hoặc Apply.
 
-[Hướng dẫn đầy đủ bằng tiếng Anh](source/README.md) · [Tích hợp Claude Code và Codex](source/AUTOMATION.md) · [Xem 56 animation](Pet-Gallery.gif)
+[Hướng dẫn đầy đủ bằng tiếng Anh](source/README.md) · [Tích hợp Claude Code và Codex](source/AUTOMATION.md) · [Xem 84 animation](Pet-Gallery.gif)
 
 ### Khả năng tương thích
 
@@ -213,9 +213,9 @@ Mở **Settings → Function row**. Khi bàn phím dùng `hid_apple`, chọn **F
 
 ### Pet pixel cho Claude Code, Codex và script
 
-Mochi, Pip, Byte, Bean, Boo, Yuki, Boba và Ember đều có bảy trạng thái: chờ, làm việc, hỏi, hoàn thành, nghỉ, ngủ và báo lỗi. Chọn một bé trong **Screen**, nhập tên nguồn và lời nhắn, sau đó dùng **Copy event JSON** để lấy dữ liệu cho script.
+Mochi, Pip, Byte, Bean, Boo, Yuki, Boba, Ember, Miso, Hehe, Chips và Scarlet đều có bảy trạng thái: chờ, làm việc, hỏi, hoàn thành, nghỉ, ngủ và báo lỗi. Chọn một bé trong **Screen**, nhập tên nguồn và lời nhắn, sau đó dùng **Copy event JSON** để lấy dữ liệu cho script.
 
-![Bộ sưu tập 8 pet pixel với 7 trạng thái mỗi bé cho màn hình bàn phím](Pet-Gallery.gif)
+![Bộ sưu tập 12 pet pixel với 7 trạng thái mỗi bé cho màn hình bàn phím](Pet-Gallery.gif)
 
 Thử tạo thông báo mà không truy cập USB. Trên Windows dùng `python` thay cho `python3`.
 

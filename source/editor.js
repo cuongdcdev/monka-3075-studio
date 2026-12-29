@@ -81,7 +81,8 @@ function scene(style,i){
 }
 const companions={
   dog:"Mochi · Puppy",cat:"Pip · Kitten",penguin:"Byte · Penguin",frog:"Bean · Frog",
-  ghost:"Boo · Ghost",fox:"Yuki · Snow fox",hamster:"Boba · Hamster",dragon:"Ember · Dragon"
+  ghost:"Boo · Ghost",fox:"Yuki · Snow fox",hamster:"Boba · Hamster",dragon:"Ember · Dragon",
+  shihtzu:"Miso · Shih Tzu",panda:"Hehe · Panda",partydog:"Chips · Party pup",captain:"Scarlet · Captain"
 };
 let previewId=0,captionTimer,previewReady=false;
 function petEvent(){

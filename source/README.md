@@ -46,7 +46,7 @@ This backend checks both vendor interfaces and their physical USB parent, then r
 
 ## Editor
 
-- **Screen** offers eight pixel pets, animated landscapes, a badge and imported files. Click a pet portrait or drop a PNG, JPEG, WebP still or GIF onto the preview. Open Scale, timing & text overlay for fit, rotation, optional text and frame delay. Save PNG captures the current frame. Upload replaces screen slot 1. Clock sync selects slot 1 and sets local time.
+- **Screen** offers twelve pixel pets, animated landscapes, a badge and imported files. Click a pet portrait or drop a PNG, JPEG, WebP still or GIF onto the preview. Open Scale, timing & text overlay for fit, rotation, optional text and frame delay. Save PNG captures the current frame. Upload replaces screen slot 1. Clock sync selects slot 1 and sets local time.
 - **Lighting** simulates effects on 81 keys. Choose an animated preset or one of six per-key designs. Pick a swatch or type a hex code. For reactive effects, click a simulated key. Try direction, speed, brightness or Shuffle. Pause stops the preview only. If your desktop requests reduced motion, click Play to start the animation. Timing and colors are approximate.
 - **Freeze frame** turns the current preview into a static per-key design. Drag to paint, then use Undo or Ctrl+Z to revert a stroke. Apply lighting sends either the selected firmware effect or your static design. Previewing never writes to USB. Capture current LED colors samples one frame from the keyboard. Hardware scaling can change the sampled colors. This does not recover effect parameters.
 - **Keymap** works one layer at a time. Select a physical key, choose its output, then optionally add modifiers. Fn itself is reserved. Presets add shortcuts to the selected layer. KDE terminal uses Ctrl+Alt+T. Windows snipping uses Meta+Shift+S. The Mac preset exchanges left Alt and Meta. Actual shortcuts depend on the OS configuration.
@@ -56,7 +56,7 @@ This backend checks both vendor interfaces and their physical USB parent, then r
 
 ## Pet notifications
 
-Choose Mochi the puppy, Pip the kitten, Byte the penguin, Bean the frog, Boo the ghost, Yuki the fox, Boba the hamster or Ember the dragon. Each pet has seven states. Select Ready, Working, Needs input, Done, Stretch, Asleep or Error. An empty status line uses the state's built-in label.
+Choose Mochi the puppy, Pip the kitten, Byte the penguin, Bean the frog, Boo the ghost, Yuki the fox, Boba the hamster, Ember the dragon, Miso the Shih Tzu, Hehe the panda, Chips the party pup or Scarlet the captain. Each pet has seven states. Select Ready, Working, Needs input, Done, Stretch, Asleep or Error. An empty status line uses the state's built-in label.
 
 Type a source such as CODEX at the top and a message such as BUILD OK at the bottom. The pixel font uses uppercase characters, strips Vietnamese accents and displays a question mark for unknown symbols. Add time inserts a snapshot of local time. It stays fixed. Copy event JSON exports the pet, state and captions for scripts. Rotation, custom overlay and frame timing belong to the editor only.
 
