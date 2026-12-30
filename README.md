@@ -140,7 +140,7 @@ MK3075 Studio là phần mềm tùy chỉnh bàn phím cơ **Monka 3075 Pro V2**
 | Hệ điều hành | Tình trạng |
 | --- | --- |
 | Windows | Đã thử trên bàn phím thật với animation, đèn RGB và thay đổi lớp Base |
-| Linux (Ubuntu 24.04, KDE) | Đã qua bộ kiểm thử trong WSL 2 với USB mô phỏng. Kết nối USB trực tiếp vẫn cần kiểm chứng |
+| Linux (Ubuntu 24.04, KDE) | Chạy ngon (lý do build app này vì Linux không có) |
 | macOS | Mới chạy mô phỏng. Cần kiểm chứng trên máy thật |
 
 Ứng dụng chỉ hỗ trợ kết nối có dây, không hỗ trợ Bluetooth hay đầu thu 2.4 GHz. Các mẫu Monka khác, kể cả Monka 3075 Pro đời đầu, chưa được thử.
