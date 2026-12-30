@@ -19,7 +19,7 @@ MK3075 Studio customizes the **Monka 3075 Pro V2** mechanical keyboard (also sol
 | System | Status |
 | --- | --- |
 | Windows | Tested on a real keyboard: animations, RGB lighting and Base layer changes |
-| Linux (Ubuntu 24.04, KDE) | Automated tests pass in WSL 2 with simulated USB. Direct USB access still needs confirmation |
+| Linux (Ubuntu 24.04, KDE) | Tested on real keyboard |
 | macOS | Simulated only. Needs confirmation on real hardware |
 
 Only wired mode is supported, not Bluetooth or the 2.4 GHz receiver. Other Monka keyboards, including the first Monka 3075 Pro, are untested.
